@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026深圳中考 · 天选高中择校系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        /* 内联样式确保基本功能 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f9f5f0 0%, #fff5eb 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.1);
+            border: 1px solid rgba(255, 182, 108, 0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ffb74d;
+        }
+        
+        .header h1 {
+            color: #d2691e;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .header .subtitle {
+            color: #9c5a1e;
+            font-size: 1.1rem;
+            background: linear-gradient(90deg, #fff3e8 0%, #fffaf5 100%);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+        
+        .gradient-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .grad-item {
+            background: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-left: 6px solid;
+            box-shadow: 0 2px 8px rgba(255, 140, 0, 0.1);
+        }
+        
+        .grad-item.g1 { border-color: #ff7b54; background: #fff5f0; }
+        .grad-item.g2 { border-color: #ff9540; background: #fff7f0; }
+        .grad-item.g3 { border-color: #ffb74d; background: #fff9f0; }
+        .grad-item.g4 { border-color: #ffcc80; background: #fffbf0; }
+        .grad-item.g5 { border-color: #ffe0b2; background: #fffdf0; }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-section {
+            background: linear-gradient(135deg, #fff8f0 0%, #fffdf5 100%);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 182, 108, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #9c5a1e;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ffd1a6;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: white;
+            color: #5c3a1e;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #ff9540;
+            box-shadow: 0 0 0 3px rgba(255, 149, 64, 0.2);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #ffd1a6;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ff9540 0%, #ff7b54 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 149, 64, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #d2691e;
+            border: 2px solid #ffd1a6;
+        }
+        
+        .btn-secondary:hover {
+            background: #fff9f0;
+        }
+        
+        .result-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 182, 108, 0.3);
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .result-header h2 {
+            color: #9c5a1e;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .rank-info {
+            background: #fff3e8;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffb74d;
+        }
+        
+        .school-grid {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .school-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #ffe0b2;
+            box-shadow: 0 3px 10px rgba(255, 182, 108, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .school-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255, 182, 108, 0.2);
+        }
+        
+        .school-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .school-name {
+            font-size: 1.4rem;
+            color: #5c3a1e;
+            font-weight: 600;
+        }
+        
+        .match-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .badge-safe { background: #4caf50; color: white; }
+        .badge-stable { background: #ff9800; color: white; }
+        .badge-dash { background: #f44336; color: white; }
+        
+        .school-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .info-item {
+            text-align: center;
+        }
+        
+        .info-label {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #9c5a1e;
+        }
+        
+        .match-percentage {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .percentage-bar {
+            flex: 1;
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .percentage-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffb74d, #ff9540);
+            border-radius: 4px;
+            transition: width 0.5s;
+        }
+        
+        .percentage-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #9c5a1e;
+            min-width: 40px;
+        }
+        
+        .gradient-protection {
+            background: #fff0f0;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 15px;
+            border-left: 4px solid #ff7b54;
+        }
+        
+        .gradient-protection h4 {
+            color: #c46200;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #ff9540;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #9c5a1e;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ffd1a6;
+            color: #9c5a1e;
+            font-size: 0.9rem;
+        }
+        
+        .api-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .status-connected { background: #4caf50; }
+        .status-disconnected { background: #f44336; }
+    </style>
+</head>
+<body>
+    <div class="api-status" id="apiStatus">
+        <div class="status-indicator status-disconnected" id="statusIndicator"></div>
+        <span id="statusText">连接中...</span>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🏫 2026深圳中考 · 天选高中择校系统</h1>
+            <div class="subtitle">基于2025官方分数线智能匹配 · AC/D类分流 · 本区优先</div>
+            
+            <div class="gradient-strip">
+                <div class="grad-item g1">一梯≥560分</div>
+                <div class="grad-item g2">二梯540-559分</div>
+                <div class="grad-item g3">三梯520-539分</div>
+                <div class="grad-item g4">四梯500-519分</div>
+                <div class="grad-item g5">五梯≤499分</div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="form-section">
+                <div class="form-group">
+                    <label>📊 预估中考总分 (0-630分)</label>
+                    <input type="number" id="score" class="form-control" placeholder="请输入预估分数" min="0" max="630">
+                </div>
+                
+                <div class="form-group">
+                    <label>🧾 户籍类型</label>
+                    <select id="hukou" class="form-control">
+                        <option value="">请选择户籍类型</option>
+                        <option value="AC">🏠 AC类 (深圳户籍)</option>
+                        <option value="D">🌍 D类 (非深圳户籍)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>🧘 性格特点</label>
+                    <select id="personality" class="form-control">
+                        <option value="">请选择性格特点</option>
+                        <option value="沉稳钻研">🔬 沉稳钻研型</option>
+                        <option value="活泼社交">🎉 活泼社交型</option>
+                        <option value="文艺创意">🎨 文艺创意型</option>
+                        <option value="领导组织">👑 领导组织型</option>
+                        <option value="严谨细致">🔍 严谨细致型</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>⚡ 优势学科</label>
+                    <select id="subject" class="form-control">
+                        <option value="">请选择优势学科</option>
+                        <option value="数理">🧮 数理优势</option>
+                        <option value="文史">📜 文史优势</option>
+                        <option value="化生">🧪 化生优势</option>
+                        <option value="综合">🌈 综合均衡</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>📍 所在行政区</label>
+                    <select id="district" class="form-control">
+                        <option value="">请选择所在区</option>
+                        <option value="福田">福田区</option>
+                        <option value="罗湖">罗湖区</option>
+                        <option value="盐田">盐田区</option>
+                        <option value="南山">南山区</option>
+                        <option value="宝安">宝安区</option>
+                        <option value="龙岗">龙岗区</option>
+                        <option value="龙华">龙华区</option>
+                        <option value="坪山">坪山区</option>
+                        <option value="光明">光明区</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>🏫 学校类型</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="typePublic" checked>
+                            <label for="typePublic">公办学校</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="typePrivate">
+                            <label for="typePrivate">民办学校</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>🌉 跨区选择</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="crossRegion">
+                            <label for="crossRegion">允许推荐其他区学校</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="matchBtn">✨ 智能匹配</button>
+                    <button class="btn btn-secondary" id="resetBtn">↺ 重置</button>
+                </div>
+            </div>
+            
+            <div class="result-section">
+                <div class="result-header">
+                    <h2>匹配结果</h2>
+                    <div id="rankInfo" class="rank-info" style="display: none;">
+                        预估全市排名：<span id="rankEstimate"></span>
+                    </div>
+                </div>
+                
+                <div id="results">
+                    <div id="safeSchools" style="display: none;">
+                        <h3 style="color: #4caf50; margin-bottom: 15px;">🛡️ 保底档 · 稳妥录取</h3>
+                        <div id="safeGrid" class="school-grid"></div>
+                    </div>
+                    
+                    <div id="stableSchools" style="display: none;">
+                        <h3 style="color: #ff9800; margin-bottom: 15px;">⚖️ 稳健档 · 大概率录取</h3>
+                        <div id="stableGrid" class="school-grid"></div>
+                    </div>
+                    
+                    <div id="dashSchools" style="display: none;">
+                        <h3 style="color: #f44336; margin-bottom: 15px;">🚀 冲刺档 · 值得挑战</h3>
+                        <div id="dashGrid" class="school-grid"></div>
+                    </div>
+                    
+                    <div id="loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>正在智能匹配中，请稍候...</p>
+                    </div>
+                    
+                    <div id="emptyState" class="empty-state" style="display: block;">
+                        <p>请填写分数和户籍信息，点击"智能匹配"开始匹配适合您的高中</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 深圳中考天选系统 · 数据基于2025年官方分数线及权威统计</p>
+            <p>本系统仅供参考，最终录取结果以深圳市招生考试办公室公布为准</p>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5000'
+        
+        // 检查API连接状态
+        async function checkApiStatus() {
+            const indicator = document.getElementById('statusIndicator');
+            const statusText = document.getElementById('statusText');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/stats`);
+                if (response.ok) {
+                    indicator.className = 'status-indicator status-connected';
+                    statusText.textContent = '连接正常';
+                } else {
+                    indicator.className = 'status-indicator status-disconnected';
+                    statusText.textContent = '连接异常';
+                }
+            } catch (error) {
+                indicator.className = 'status-indicator status-disconnected';
+                statusText.textContent = '连接失败';
+            }
+        }
+        
+        // 分数输入时更新排名
+        document.getElementById('score').addEventListener('input', async function() {
+            const score = parseInt(this.value);
+            const rankInfo = document.getElementById('rankInfo');
+            const rankEstimate = document.getElementById('rankEstimate');
+            
+            if (!isNaN(score) && score >= 0 && score <= 610) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/api/rank?score=${score}`);
+                    const data = await response.json();
+                    
+                    if (data.status === 'success') {
+                        rankEstimate.textContent = data.data.rankEstimate;
+                        rankInfo.style.display = 'block';
+                    }
+                } catch (error) {
+                    console.error('获取排名失败:', error);
+                }
+            } else {
+                rankInfo.style.display = 'none';
+            }
+        });
+        
+        // 重置按钮
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            document.getElementById('score').value = '';
+            document.getElementById('hukou').value = '';
+            document.getElementById('personality').value = '';
+            document.getElementById('subject').value = '';
+            document.getElementById('district').value = '';
+            document.getElementById('typePublic').checked = true;
+            document.getElementById('typePrivate').checked = false;
+            document.getElementById('crossRegion').checked = false;
+            
+            document.getElementById('rankInfo').style.display = 'none';
+            document.getElementById('safeSchools').style.display = 'none';
+            document.getElementById('stableSchools').style.display = 'none';
+            document.getElementById('dashSchools').style.display = 'none';
+            document.getElementById('emptyState').style.display = 'block';
+            document.getElementById('emptyState').innerHTML = '<p>请填写分数和户籍信息，点击"智能匹配"开始匹配适合您的高中</p>';
+        });
+        
+        // 渲染学校卡片
+        function renderSchoolCard(school, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            const card = document.createElement('div');
+            card.className = 'school-card';
+            
+            // 匹配类型对应的徽章
+            let badgeClass = 'badge-stable';
+            if (school.matchType === '保底') badgeClass = 'badge-safe';
+            if (school.matchType === '冲刺') badgeClass = 'badge-dash';
+            
+            card.innerHTML = `
+                <div class="school-header">
+                    <div class="school-name">${school.name}</div>
+                    <div class="match-badge ${badgeClass}">${school.matchType}</div>
+                </div>
+                
+                <div class="match-percentage">
+                    <div class="percentage-text">匹配度: ${school.matchPercentage}%</div>
+                    <div class="percentage-bar">
+                        <div class="percentage-fill" style="width: ${school.matchPercentage}%"></div>
+                    </div>
+                </div>
+                
+                <div class="school-info">
+                    <div class="info-item">
+                        <div class="info-label">2025年分数线</div>
+                        <div class="info-value">${school.acScore}/${school.dScore}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">与你分差</div>
+                        <div class="info-value" style="color: ${school.scoreDiff >= 0 ? '#4CAF50' : '#F44336'}">
+                            ${school.scoreDiff >= 0 ? '+' : ''}${school.scoreDiff}
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">所在区域</div>
+                        <div class="info-value">${school.district}区</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">学校类型</div>
+                        <div class="info-value">${school.prop}</div>
+                    </div>
+                </div>
+                
+                <div style="font-size: 0.9rem; color: #666; margin: 10px 0;">
+                    📍 ${school.address} | 📞 ${school.phone}
+                </div>
+                
+                <div style="font-size: 0.85rem; color: #ff9800; margin: 10px 0;">
+                    2026年预测: ${school.trend2026}
+                </div>
+                
+                ${school.gradientProtection ? `
+                <div class="gradient-protection">
+                    <h4>🏆 梯度保护学校</h4>
+                    <div class="gradient-protection-school">
+                        下一梯度推荐: ${school.gradientProtection.name} (${school.gradientProtection.acScore}/${school.gradientProtection.dScore}分)
+                    </div>
+                </div>
+                ` : ''}
+                
+                <div style="margin-top: 10px; font-size: 0.85rem; color: #9c5a1e;">
+                    ${school.matchReason}
+                </div>
+            `;
+            
+            container.appendChild(card);
+        }
+        
+        // 智能匹配
+        document.getElementById('matchBtn').addEventListener('click', async function() {
+            const score = document.getElementById('score').value;
+            const hukou = document.getElementById('hukou').value;
+            const personality = document.getElementById('personality').value;
+            const subject = document.getElementById('subject').value;
+            const district = document.getElementById('district').value;
+            const includePublic = document.getElementById('typePublic').checked;
+            const includePrivate = document.getElementById('typePrivate').checked;
+            const crossRegion = document.getElementById('crossRegion').checked;
+            
+            // 验证输入
+            if (!score || !hukou) {
+                alert('请填写预估总分和选择户籍类型');
+                return;
+            }
+            
+            if (parseInt(score) < 0 || parseInt(score) > 630) {
+                alert('请输入0-630之间的有效分数');
+                return;
+            }
+            
+            // 显示加载状态
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('safeSchools').style.display = 'none';
+            document.getElementById('stableSchools').style.display = 'none';
+            document.getElementById('dashSchools').style.display = 'none';
+            
+            // 清空之前的匹配结果
+            document.getElementById('safeGrid').innerHTML = '';
+            document.getElementById('stableGrid').innerHTML = '';
+            document.getElementById('dashGrid').innerHTML = '';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/match`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        score: parseInt(score),
+                        hukou: hukou,
+                        personality: personality,
+                        subject: subject,
+                        district: district,
+                        includePublic: includePublic,
+                        includePrivate: includePrivate,
+                        crossRegion: crossRegion
+                    })
+                });
+                
+                const data = await response.json();
+                document.getElementById('loading').style.display = 'none';
+                
+                if (data.status !== 'success') {
+                    alert('匹配失败: ' + data.message);
+                    document.getElementById('emptyState').style.display = 'block';
+                    document.getElementById('emptyState').innerHTML = '<p>匹配失败: ' + data.message + '</p>';
+                    return;
+                }
+                
+                // 显示排名信息
+                if (data.data.rankEstimate) {
+                    document.getElementById('rankEstimate').textContent = data.data.rankEstimate;
+                    document.getElementById('rankInfo').style.display = 'block';
+                }
+                
+                // 渲染保底学校
+                if (data.data.safeSchools && data.data.safeSchools.length > 0) {
+                    data.data.safeSchools.forEach(school => {
+                        renderSchoolCard(school, 'safeGrid');
+                    });
+                    document.getElementById('safeSchools').style.display = 'block';
+                }
+                
+                // 渲染稳健学校
+                if (data.data.stableSchools && data.data.stableSchools.length > 0) {
+                    data.data.stableSchools.forEach(school => {
+                        renderSchoolCard(school, 'stableGrid');
+                    });
+                    document.getElementById('stableSchools').style.display = 'block';
+                }
+                
+                // 渲染冲刺学校
+                if (data.data.dashSchools && data.data.dashSchools.length > 0) {
+                    data.data.dashSchools.forEach(school => {
+                        renderSchoolCard(school, 'dashGrid');
+                    });
+                    document.getElementById('dashSchools').style.display = 'block';
+                }
+                
+                // 如果没有匹配到学校
+                if (data.data.matchedCount === 0) {
+                    document.getElementById('emptyState').style.display = 'block';
+                    document.getElementById('emptyState').innerHTML = '<p>未找到匹配的学校，请调整筛选条件后重试</p>';
+                }
+                
+            } catch (error) {
+                console.error('匹配出错:', error);
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('emptyState').style.display = 'block';
+                document.getElementById('emptyState').innerHTML = '<p>匹配失败，请检查网络连接后重试</p>';
+            }
+        });
+        
+        // 页面加载时检查API状态
+        document.addEventListener('DOMContentLoaded', function() {
+            checkApiStatus();
+            setInterval(checkApiStatus, 30000);
+            
+            // 显示初始状态
+            document.getElementById('emptyState').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
